@@ -1,0 +1,2 @@
+'use client';
+export default function Erro({ reset }: { reset: () => void }) { return <main style={{ minHeight: '100dvh', display: 'grid', placeContent: 'center', gap: 16, textAlign: 'center', padding: 24, background: '#074cfb', color: '#fff', fontFamily: 'system-ui' }}><h1>O blog não carregou agora</h1><p>Espere um instante e tente de novo.</p><button type="button" className="s-botao" onClick={reset}>Tentar de novo</button></main>; }

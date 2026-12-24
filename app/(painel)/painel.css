@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { --fundo: 247 248 250; --texto: 18 22 32; --cartao: 255 255 255; --suave: 240 242 246; --apagado: 94 102 118; --linha: 226 229 236; --marca: 7 76 251; --sobre: 255 255 255; --segunda: 226 74 80; --terceira: 226 178 0; --bom: 14 120 78; --ruim: 190 38 44; }
+.dark { --fundo: 11 13 18; --texto: 234 237 243; --cartao: 19 22 29; --suave: 31 35 45; --apagado: 152 160 177; --linha: 42 47 59; --marca: 111 154 255; --sobre: 8 16 40; --segunda: 255 128 132; --terceira: 255 214 74; --bom: 92 212 156; --ruim: 255 132 132; }
+@layer base { body { @apply bg-fundo font-sans text-texto antialiased; letter-spacing: -0.01em; } h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; } :focus-visible { outline: 2px solid rgb(var(--marca)); outline-offset: 2px; } :root { color-scheme: light; } .dark { color-scheme: dark; } }
+@layer components {
+  .numero { @apply font-mono; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+  .cartao { @apply rounded-[20px] border border-linha bg-cartao p-5; }
+  .bt { @apply inline-flex min-h-[40px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-transparent px-4 text-sm font-medium transition-colors disabled:opacity-50; }
+  .bt svg { @apply h-4 w-4 shrink-0; }
+  .bt-1 { @apply bg-marca text-sobre hover:opacity-90; }
+  .bt-2 { @apply border-linha bg-cartao hover:bg-suave; }
+  .bt-3 { @apply min-h-[34px] rounded-lg px-2.5 text-apagado hover:bg-suave hover:text-texto; }
+  .campo { @apply min-h-[42px] w-full rounded-xl border border-linha bg-cartao px-3 text-sm text-texto outline-none placeholder:text-apagado/80 focus:border-marca focus:ring-2 focus:ring-marca/20; }
+  textarea.campo { @apply py-2.5 leading-relaxed; }
+  .rotulo { @apply mb-1.5 block text-[13px] text-apagado; }
+  .fe { @apply grid h-9 min-w-9 place-items-center rounded-lg px-1.5 text-texto/80 hover:bg-suave disabled:opacity-40; } .fe[aria-pressed='true'] { @apply bg-marca/10 text-marca; } .fe svg { @apply h-[17px] w-[17px]; }
+}
+@media (max-width: 640px) { .campo { font-size: 16px; } }
+/* o texto do editor, com o ritmo do blog */
+.ed .ProseMirror { @apply min-h-[46vh] outline-none; font-size: 17px; line-height: 1.7; } .ed .ProseMirror > * + * { margin-top: 1.1em; }
+.ed h2 { @apply text-[27px] font-semibold leading-tight; } .ed h3 { @apply text-[21px] font-semibold leading-snug; } .ed h4 { @apply text-[18px] font-semibold; } .ed ul { list-style: disc; padding-left: 1.3em; } .ed ol { list-style: decimal; padding-left: 1.4em; } .ed li + li { margin-top: .35em; } .ed .ProseMirror a { @apply text-marca underline underline-offset-4; } .ed .ProseMirror a.botao { @apply rounded-full bg-marca px-4 py-1.5 font-medium text-sobre no-underline; }
+.ed blockquote { @apply border-l-4 border-marca pl-4 font-medium; } .ed blockquote.realce { @apply border-0 py-3 pl-0 text-center text-[22px] font-semibold leading-snug; } .ed hr { @apply my-7 border-linha; } .ed pre { @apply overflow-x-auto rounded-xl bg-suave p-4 font-mono text-sm; } .ed :not(pre) > code { @apply rounded bg-suave px-1 font-mono text-[.9em]; } .ed mark { @apply rounded bg-terceira/40 px-0.5 text-texto; }
+.ed .aviso { @apply rounded-2xl p-4; background: #dbeafe; color: #14243d; } .ed .aviso.amarelo { background: #fdf0b8; color: #3a2f06; } .ed .aviso.verde { background: #d6f1de; color: #0f3320; } .ed .aviso.vermelho { background: #fcdcd9; color: #4a1410; }
+.ed table { @apply w-full table-fixed border-collapse text-[15px]; } .ed th, .ed td { @apply relative border border-linha p-2 text-left align-top; } .ed th { @apply bg-suave font-medium; } .ed .selectedCell::after { content: ''; @apply pointer-events-none absolute inset-0 bg-marca/15; }
+.ed p.is-editor-empty:first-child::before { content: attr(data-placeholder); @apply pointer-events-none float-left h-0 text-apagado; } .ed .ProseMirror-selectednode > * { @apply ring-2 ring-marca ring-offset-4 ring-offset-cartao; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

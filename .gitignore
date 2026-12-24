@@ -1,0 +1,11 @@
+.env*
+node_modules
+.next
+.vercel
+importar/.venv
+importar/mapa.json
+._*
+.DS_Store
+next-env.d.ts
+tsconfig.tsbuildinfo
+!.env.example
