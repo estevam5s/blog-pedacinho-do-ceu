@@ -1,0 +1,4 @@
+import { acervo, SITE } from '@/lib/publico';
+const x = (s: string) => s.replace(/[<>&"']/g, (c) => `&#${c.charCodeAt(0)};`).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '');
+export const revalidate = 300;
+export async function GET() { const a = await acervo(); return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${x(a.ap.geral.nome)}</title><link>${SITE}</link><description>${x(a.ap.geral.descricao)}</description><language>pt-BR</language><atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml"/>${a.posts.slice(0, 30).map((p) => `<item><title>${x(p.titulo)}</title><link>${SITE}/${p.slug}</link><guid>${SITE}/${p.slug}</guid><pubDate>${new Date(p.publicado_em!).toUTCString()}</pubDate><description>${x(p.resumo)}</description></item>`).join('')}</channel></rss>`, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } }); }
