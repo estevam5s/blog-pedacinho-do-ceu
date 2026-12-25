@@ -37,8 +37,9 @@ Blog do Bar e Restaurante Pedacinho do Céu, em Next.js 16, com os dados no Supa
 7. [Publicar](#-publicar)
 8. [Testar](#-testar)
 9. [Testes e cópia](#-testes-e-cópia)
-10. [Perguntas frequentes](#-perguntas-frequentes)
-11. [Licença](#-licença)
+10. [Documentos legais](#-documentos-legais)
+11. [Perguntas frequentes](#-perguntas-frequentes)
+12. [Licença](#-licença)
 
 ---
 
@@ -112,6 +113,22 @@ A Vercel não está ligada ao Git: `vercel deploy --prod --skip-domain`, conferi
 O trabalho é feito em `estevam5s/blog-pedacinho-do-ceu`. A cada push, um serviço próprio copia o repositório para [sistemas-saas-restaurante](https://github.com/sistemas-saas-restaurante) em segundos, e lá o fluxo [`CI`](.github/workflows/ci.yml) roda testes, compilação e procura por segredos. A cópia é de mão única: não edite na organização. Push não publica o sistema.
 
 ---
+
+## ⚖ Documentos legais
+
+Todos ficam em [blog.restpedacinhodoceu.com.br/legal](https://blog.restpedacinhodoceu.com.br/legal), com os textos em `lib/legal.ts`:
+
+- [Termos de Uso](https://blog.restpedacinhodoceu.com.br/legal/termos)
+- [Política de Privacidade](https://blog.restpedacinhodoceu.com.br/legal/privacidade)
+- [Política de Cookies](https://blog.restpedacinhodoceu.com.br/legal/cookies)
+- [LGPD: como cumprimos](https://blog.restpedacinhodoceu.com.br/legal/lgpd)
+- [Licença de Uso do Software](https://blog.restpedacinhodoceu.com.br/legal/licenca)
+- [Acordo de Tratamento de Dados (operador)](https://blog.restpedacinhodoceu.com.br/legal/dados)
+- [Política de Retenção e Descarte de Dados](https://blog.restpedacinhodoceu.com.br/legal/retencao)
+- [Acordo de Nível de Serviço (SLA)](https://blog.restpedacinhodoceu.com.br/legal/sla)
+- [Política de Segurança da Informação](https://blog.restpedacinhodoceu.com.br/legal/seguranca-informacao)
+
+A página do SLA mostra a disponibilidade medida, lida por MCP no [Portal de Sistemas](https://sistemas.estevamsouza.com.br).
 
 ## ❓ Perguntas frequentes
 

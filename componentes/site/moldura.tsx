@@ -17,6 +17,7 @@ export function Moldura({ a, children, previa, limpa }: { a: Aparencia; children
       {!limpa && <footer className="s-pe"><div className="s-caixa">
         {a.rodape.newsletter && <div className="s-pe-news"><h2>Receba os novos posts por e-mail</h2><Newsletter /></div>}
         <div className="s-pe-alto"><div><Logo a={a} /><p>{a.rodape.descricao}</p></div>{a.rodape.social.length > 0 && <div><h3>Social</h3><ul>{a.rodape.social.map((l, i) => <li key={i}><Ir l={l} /></li>)}</ul></div>}{a.rodape.colunas.map((c, i) => <div key={i}><h3>{c.titulo}</h3><ul>{c.links.map((l, k) => <li key={k}><Ir l={l} /></li>)}</ul></div>)}</div>
+        <nav className="s-legal" aria-label="Documentos legais"><Link href="/legal/privacidade">Privacidade</Link><Link href="/legal/termos">Termos de uso</Link><Link href="/legal/cookies">Cookies</Link><Link href="/legal/sla">SLA</Link><Link href="/legal">Todos os documentos</Link></nav>
         <p className="s-assina">© {new Date().getFullYear()} {a.rodape.assinatura}</p></div></footer>}
     </>
   );
