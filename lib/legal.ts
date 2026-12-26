@@ -2,7 +2,7 @@ export type Secao = { h: string; p?: string[]; l?: string[] };
 export type DocLegal = { slug: string; titulo: string; resumo: string; secoes: Secao[] };
 
 /** Mudou o texto? Atualize as duas datas. */
-export const LEGAL_DATA = '25 de dezembro de 2026';
+export const LEGAL_DATA = '26 de dezembro de 2026';
 export const LEGAL_ISO = '2026-12-25';
 /** Endereço medido pelo Portal de Sistemas para o quadro do SLA. */
 export const LEGAL_URL = 'https://blog.restpedacinhodoceu.com.br';
@@ -50,6 +50,7 @@ export const LEGAL: DocLegal[] = [
       {
         h: "6. Mudanças, lei e foro",
         p: [
+          "As páginas funcionam pelo teclado (Tab, Enter e Esc). Se alguma parte não funcionar com o seu leitor de tela, avise pelo contato que ela é corrigida.",
           "Se estes termos mudarem, a data no topo da página muda junto.",
           "Vale a lei brasileira. O foro é o da comarca de Florianópolis, Santa Catarina, sem tirar do consumidor o direito de usar o foro da própria cidade."
         ]
@@ -115,6 +116,31 @@ export const LEGAL: DocLegal[] = [
         h: "7. Seus direitos",
         p: [
           "Você pode pedir confirmação, acesso, correção, cópia ou eliminação dos seus dados, e se opor ao tratamento, pelo [formulário de contato](https://www.estevamsouza.com.br/contact) ou direto com o restaurante. A resposta sai em até 15 dias. Se não ficar satisfeito, procure a [ANPD](https://www.gov.br/anpd)."
+        ]
+      },
+      {
+        h: "8. Crianças e adolescentes",
+        p: [
+          "O blog não é dirigido a crianças e não pede idade. Menor de 16 anos só deve se inscrever na newsletter com a autorização do responsável. Se um responsável pedir, o e-mail é apagado."
+        ]
+      },
+      {
+        h: "9. Inteligência artificial",
+        p: [
+          "O responsável não usa os dados para treinar modelo de inteligência artificial, e só faria isso com autorização por escrito de quem é dono deles.",
+          "Este sistema não envia dados para serviços de inteligência artificial."
+        ]
+      },
+      {
+        h: "10. E-mail de divulgação",
+        p: [
+          "A newsletter só chega a quem digitou o próprio e-mail no formulário dela. Escrever pelo contato não inscreve ninguém. Toda edição traz o link para sair, sem precisar de senha nem de explicar o motivo."
+        ]
+      },
+      {
+        h: "11. Ver, corrigir e apagar",
+        p: [
+          "Quem entra no sistema vê os próprios dados nas telas dele. Para receber uma cópia, corrigir ou apagar, use o [formulário de contato](https://www.estevamsouza.com.br/contact). O pedido é grátis e não precisa de justificativa."
         ]
       }
     ]
