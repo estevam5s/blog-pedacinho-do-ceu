@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { cssDe, cssLivre, type Aparencia, type Link as L } from '@/lib/aparencia';
 import { foto } from '@/lib/formato';
+import ChatSistema from './chat-sistema';
 import { AoVivo, Menu, Newsletter, Visita } from './vivo';
 const Ir = ({ l }: { l: L }) => (l.para.startsWith('/') ? <Link href={l.para}>{l.nome}</Link> : <a href={l.para || undefined} {...(/^https?:/.test(l.para) ? { target: '_blank', rel: 'noopener' } : {})}>{l.nome}</a>);
 // eslint-disable-next-line @next/next/no-img-element
@@ -19,6 +20,7 @@ export function Moldura({ a, children, previa, limpa }: { a: Aparencia; children
         <div className="s-pe-alto"><div><Logo a={a} /><p>{a.rodape.descricao}</p></div>{a.rodape.social.length > 0 && <div><h3>Social</h3><ul>{a.rodape.social.map((l, i) => <li key={i}><Ir l={l} /></li>)}</ul></div>}{a.rodape.colunas.map((c, i) => <div key={i}><h3>{c.titulo}</h3><ul>{c.links.map((l, k) => <li key={k}><Ir l={l} /></li>)}</ul></div>)}</div>
         <nav className="s-legal" aria-label="Documentos legais"><Link href="/legal/privacidade">Privacidade</Link><Link href="/legal/termos">Termos de uso</Link><Link href="/legal/cookies">Cookies</Link><Link href="/legal/sla">SLA</Link><Link href="/legal">Todos os documentos</Link></nav>
         <p className="s-assina">© {new Date().getFullYear()} {a.rodape.assinatura}</p></div></footer>}
+      {!previa && !limpa && <ChatSistema />}
     </>
   );
 }

@@ -2,8 +2,8 @@ export type Secao = { h: string; p?: string[]; l?: string[] };
 export type DocLegal = { slug: string; titulo: string; resumo: string; secoes: Secao[] };
 
 /** Mudou o texto? Atualize as duas datas. */
-export const LEGAL_DATA = '26 de dezembro de 2026';
-export const LEGAL_ISO = '2026-12-25';
+export const LEGAL_DATA = '29 de dezembro de 2026';
+export const LEGAL_ISO = '2026-12-29';
 /** Endereço medido pelo Portal de Sistemas para o quadro do SLA. */
 export const LEGAL_URL = 'https://blog.restpedacinhodoceu.com.br';
 
@@ -75,6 +75,7 @@ export const LEGAL: DocLegal[] = [
           "Newsletter: o e-mail digitado e a página de onde veio. Base legal: consentimento, que pode ser retirado pelo link de saída.",
           "Contato: nome, e-mail e mensagem.",
           "Limite contra abuso: o IP vira um código embaralhado, usado só para contar tentativas.",
+          "Conversa do chat: o que você escrever, os arquivos que mandar e o e-mail, se você deixar. Serve para responder e retomar o assunto, e fica no servidor de atendimento do responsável (Chatwoot, na Contabo). Não mande senha nem documento.",
           "Registro técnico do servidor: IP, horário e endereço pedido, para segurança e para resolver defeitos."
         ],
         p: [
@@ -154,7 +155,8 @@ export const LEGAL: DocLegal[] = [
         h: "1. Visitando o site",
         p: [
           "Ler o blog não grava cookie. Por isso não há aviso pedindo permissão.",
-          "A contagem de visitas é própria, sem cookie e sem identificar a pessoa."
+          "A contagem de visitas é própria, sem cookie e sem identificar a pessoa.",
+          "Chat: se você mandar mensagem, o navegador guarda o código da conversa, para você continuar de onde parou. Sem mensagem, nada é guardado pelo chat."
         ]
       },
       {
